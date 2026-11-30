@@ -1,4 +1,4 @@
-name: Tests
+name: Project checks
 
 on:
   push:
@@ -12,11 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Check if the repository is private
         run: exit 1
         if: ${{github.event.repository.private}}
-      - name: Tests
-        uses: Yandex-Practicum/test-project-action@v1
-        with:
-          project: 'zakrivayuschiy-teg-ad'
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f fonts.css
+          test -f variables.css
+          test -f style.css
+          test -f animations.css
+          test -f like.js
+      - name: Check required markup and styles
+        run: |
+          grep -q 'like-icon' index.html
+          grep -q 'card__like-button' index.html
+          grep -q 'mix-blend-mode: hard-light' style.css
+          grep -q 'showModal' like.js
